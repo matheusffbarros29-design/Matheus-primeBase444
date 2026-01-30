@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MatheusFFX</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+
+<style>
+  body {
+    background-color: #000;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container, #loginScreen {
+    background-color: #222030;
+    border-radius: 15px;
+    border: 1px solid #00ff57;
+    box-shadow: 0 0 30px #00ff57;
+    width: 340px;
+    padding: 15px;
+  }
+  h1 {
+    color: #00ff57;
+    text-align: center;
+    margin: 10px 0 20px;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  #loginScreen label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+    color: #00ff57;
+  }
+  #loginScreen input[type="text"], #loginScreen input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  #loginScreen button {
+    background: linear-gradient(to right, #00ff57, #80ff9e);
+    border: none;
+    width: 100%;
+    padding: 14px;
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: opacity 0.2s ease;
+  }
+  #loginScreen button:hover {
+    opacity: 0.9;
+  }
+  #loginScreen .error-msg {
+    color: #ff3333;
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+    display: none;
+  }
+  .sidebar {
+    background-color: #1b1e25;
+    border-right: 1px solid #00ff57;
+    border-radius: 15px 0 0 15px;
+    width: 80px;
+    height: 270px;
+    float: left;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 15px;
+    box-sizing: border-box;
+  }
+  .sidebar button {
+    background-color: #00ff57;
+    border: none;
+    padding: 8px 0;
+    margin: 8px 0;
+    width: 60px;
+    color: black;
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .sidebar button.info {
+    background-color: #294630;
+    font-weight: normal;
+    color: white;
+  }
+  .content {
+    margin-left: 90px;
+    padding: 10px 0 0 10px;
+  }
+  .option-group {
+    border: 2px solid #00ff57;
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  label.checkbox-label {
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  label.checkbox-label input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #00ff57;
+    border-radius: 4px;
+  }
+  .fov-container {
+    margin: 12px 0 24px 0;
+    color: #00ff57;
+    font-weight: bold;
+    text-align: center;
+    font-size: 16px;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: #00ff57;
+    border-radius: 12px;
+  }
+  .select-wrapper {
+    border: 2px solid #00ff57;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 15px;
+  }
+  select {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #222030;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+  }
+  button.inject-btn {
+    background: linear-gradient(to right, #00ff57, #80ff9e);
+    border: none;
+    width: 100%;
+    padding: 14px;
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+  button.inject-btn:hover {
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="container">
+  <h1>Login MatheusFFX</h1>
+  <label for="username">Usuário</label>
+  <input id="username" type="text" placeholder="Digite seu usuário" autocomplete="off" />
+  <label for="password">Senha</label>
+  <input id="password" type="password" placeholder="Digite sua senha" autocomplete="off" />
+  <button onclick="login()">Entrar</button>
+  <div class="error-msg" id="errorMsg">Usuário ou senha incorretos.</div>
+</div>
+
+<div class="container" id="matheusFFXContent" style="display:none;">
+  <h1>MatheusFFX</h1>
+  <div class="sidebar">
+    <button class="aimbot-btn">aimbot</button>
+    <button class="info">Info</button>
+  </div>
+  <div class="content">
+    <div class="option-group">
+      <label class="checkbox-label"><input type="checkbox" />Ativar Aimbot</label>
+      <label class="checkbox-label"><input type="checkbox" />NoRecoil</label>
+    </div>
+    <div class="option-group">
+      <label class="checkbox-label"><input type="checkbox" />aumentar precisão</label>
+      <label class="checkbox-label"><input type="checkbox" />ignorar derrubados</label>
+    </div>
+    <div class="fov-container">
+      fov: [<span id="fovValue">90</span>]
+    </div>
+
+    <!-- FOV inteiro -->
+    <input id="fovRange" type="range" min="0" max="360" step="1" value="90"
+      oninput="document.getElementById('fovValue').textContent = this.value" />
+    <div class="select-wrapper">
+      <select>
+        <option>Pescoço</option>
+        <option>Cabeça</option>
+        <option>Corpo</option>
+      </select>
+    </div>
+    <button class="inject-btn" onclick="window.location.href='freefire://';">INJETAR</button>
+  </div>
+</div>
+
+<script>
+  // Registra Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+
+  // Checa se já tem login salvo e entra direto
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      const logado = localStorage.getItem('logado');
+      if (logado === 'true') {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('matheusFFXContent').style.display = 'block';
+      }
+    } catch (e) {
+      // se o localStorage não estiver disponível, não faz nada
+      console.warn('localStorage indisponível:', e);
+    }
+  });
+
+  function login() {
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+
+    const validUser = "matheus";
+    const validPass = "matheusffx-key-817jskl82";
+
+    if (user === validUser && pass === validPass) {
+      // salva o estado de login
+      try {
+        localStorage.setItem('logado', 'true');
+      } catch (e) {
+        console.warn('Não foi possível salvar login:', e);
+      }
+
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('matheusFFXContent').style.display = 'block';
+      errorMsg.style.display = 'none';
+    } else {
+      errorMsg.style.display = 'block';
+    }
+  }
+
+  // >>Integrate
+  // Free Fire
+  // define.touch.precision_com.dts.freefireth. FFMainActivity
+  // define.touch.velocity_com.dts.freefireth. FFMainActivity
+  // Free Fire Max
+  // define.touch.precision_com.dts.freefiremax.FFMainActivity
+  // define.touch.velocity_com.dts.freefiremax. FFMainActivity
+  // Value (COPY EVERYTHING BELOW AND PASTE IT INTO BOTH)
+
+  // ===============================
+  // MODOS DE JOGO
+  // ===============================
+  const GAME_MODE = {
+    TRAINING: "training",
+    CASUAL: "casual",
+    X1: "x1",
+    RANKED: "ranked"
+  };
+
+  let currentMode = GAME_MODE.X1;
+
+  // ===============================
+  // AIM ASSIST MOBILE FF
+  // ===============================
+  let fireTime = 0;
+
+  function getAimAssistSettings() {
+    switch (currentMode) {
+      case GAME_MODE.TRAINING:
+        return { enabled: true, strengthMultiplier: 1.1 };
+      case GAME_MODE.CASUAL:
+        return { enabled: true, strengthMultiplier: 1.0 };
+      case GAME_MODE.X1:
+        return { enabled: true, strengthMultiplier: 0.9 };
+      case GAME_MODE.RANKED:
+      default:
+        return { enabled: false, strengthMultiplier: 0 };
+    }
+  }
+
+  function applyAimAssistMobileFF(config) {
+    let {
+      aimX,
+      aimY,
+      aimAngle,
+      enemies,
+      isFiring,
+      deltaTime,
+
+      // 🔥 PERFIL 2 (ACIMA DO LIMITE SEGURO)
+      radius = 150,
+      maxAngle = 0.45,
+      baseStrength = 0.095,
+      headOffset = 15
+    } = config;
+
+    const mode = getAimAssistSettings();
+    if (!mode.enabled) return aimAngle;
+
+    // Só funciona enquanto atira
+    if (isFiring) {
+      fireTime += deltaTime;
+    } else {
+      fireTime = 0;
+      return aimAngle;
+    }
+
+    // Rampa curta no início do tiro (efeito FF)
+    const ramp = Math.min(fireTime / 0.12, 1);
+
+    let bestTargetAngle = null;
+    let bestScore = Infinity;
+
+    for (let i = 0; i < enemies.length; i++) {
+      const e = enemies[i];
+
+      // Posição da cabeça
+      const hx = e.x;
+      const hy = e.y - (e.headOffset || headOffset);
+
+      const dx = hx - aimX;
+      const dy = hy - aimY;
+      const dist = Math.hypot(dx, dy);
+      if (dist > radius) continue;
+
+      const targetAngle = Math.atan2(dy, dx);
+
+      let diff = Math.atan2(
+        Math.sin(targetAngle - aimAngle),
+        Math.cos(targetAngle - aimAngle)
+      );
+      diff = Math.abs(diff);
+      if (diff > maxAngle) continue;
+
+      // Score prioriza cabeça + centro da mira
+      const score = diff + (dist / radius);
+
+      if (score < bestScore) {
+        bestScore = score;
+        bestTargetAngle = targetAngle;
+      }
+    }
+
+    if (bestTargetAngle !== null) {
+      // 🔥 AUXÍLIO CONTÍNUO EM TODOS OS TIROS
+      const strength =
+        baseStrength *
+        mode.strengthMultiplier *
+        ramp *
+        (1 - Math.min(bestScore, 1));
+
+      aimAngle += (bestTargetAngle - aimAngle) * strength;
+    }
+
+    return aimAngle;
+  }
+
+  // ===============================
+  // NO RECOIL
+  // ===============================
+  function getNoRecoilSettings() {
+    switch (currentMode) {
+      case GAME_MODE.TRAINING:
+        return { enabled: true, multiplier: 1.05 };
+      case GAME_MODE.CASUAL:
+        return { enabled: true, multiplier: 1.0 };
+      case GAME_MODE.X1:
+        return { enabled: true, multiplier: 0.9 };
+      case GAME_MODE.RANKED:
+      default:
+        return { enabled: false, multiplier: 0 };
+    }
+  }
+
+  // PERFIL 2 — FORTE
+  const NO_RECOIL_PROFILE_2 = {
+    baseCompensation: 0.045, // 🔥 forte (não passe disso)
+    rampTime: 0.10          // resposta rápida
+  };
+
+  let recoilTimer = 0;
+
+  function applyNoRecoil({
+    aimAngle,
+    isFiring,
+    deltaTime
+  }) {
+    const mode = getNoRecoilSettings();
+    if (!mode.enabled) return aimAngle;
+
+    if (isFiring) {
+      recoilTimer += deltaTime;
+    } else {
+      recoilTimer = 0;
+      return aimAngle;
+    }
+
+    // rampa progressiva (evita tranco)
+    const ramp = Math.min(recoilTimer / NO_RECOIL_PROFILE_2.rampTime, 1);
+
+    // compensação final
+    const compensation =
+      NO_RECOIL_PROFILE_2.baseCompensation *
+      ramp *
+      mode.multiplier;
+
+    // aplica compensação (remove subida da mira)
+    aimAngle -= compensation;
+
+    return aimAngle;
+  }
+
+  // ===============================
+  // FOV DINÂMICO
+  // ===============================
+  function getFovSettings() {
+    switch (currentMode) {
+      case GAME_MODE.TRAINING:
+        return { enabled: true, multiplier: 1.1 };
+      case GAME_MODE.CASUAL:
+        return { enabled: true, multiplier: 1.0 };
+      case GAME_MODE.X1:
+        return { enabled: true, multiplier: 0.9 };
+      case GAME_MODE.RANKED:
+      default:
+        return { enabled: false, multiplier: 0 };
+    }
+  }
+
+  // PERFIL 2 — FOV LIVRE
+  const FOV_PROFILE_2 = {
+    minFov: 0,
+    baseFov: 22,
+    firingBonus: 35,
+    maxFov: 360
+  };
+
+  function getDynamicFov({
+    isFiring
+  }) {
+    const mode = getFovSettings();
+    if (!mode.enabled) return FOV_PROFILE_2.minFov;
+
+    let fov = FOV_PROFILE_2.baseFov;
+
+    // bônus somente enquanto atira
+    if (isFiring) {
+      fov += FOV_PROFILE_2.firingBonus;
+    }
+
+    // multiplicador por modo
+    fov *= mode.multiplier;
+
+    // clamp 0 → 360
+    fov = Math.max(FOV_PROFILE_2.minFov,
+      Math.min(fov, FOV_PROFILE_2.maxFov));
+
+    return fov;
+  }
+
+  // ===============================
+  // AIM LOCK — SISTEMA UNIFICADO
+  // ===============================
+
+  // CONFIGURAÇÃO GERAL
+  const AIM_LOCK = {
+    enabled: true,
+
+    // perfil FORTE (um pouco acima do seguro)
+    lockStrength: 0.22,     // força do lock
+    maxSnapAngle: 0.6,      // limite por frame
+    headOffset: 14,         // ajuste para cabeça
+    maxDistance: 999999     // qualquer distância
+  };
+
+  // MULTIPLICADOR POR MODO
+  function getModeMultiplier() {
+    switch (currentMode) {
+      case GAME_MODE.TRAINING: return 1.1;
+      case GAME_MODE.CASUAL:   return 1.0;
+      case GAME_MODE.X1:       return 0.9;
+      case GAME_MODE.RANKED:   return 0.0; // desliga
+      default: return 1.0;
+    }
+  }
+
+  // FUNÇÕES MATEMÁTICAS
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(v, max));
+  }
+
+  function normalizeAngle(a) {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  }
+
+  function lerpAngle(a, b, t) {
+    const diff = normalizeAngle(b - a);
+    return a + diff * t;
+  }
+
+  function getAngle(fromX, fromY, toX, toY) {
+    return Math.atan2(toY - fromY, toX - fromX);
+  }
+
+  // ESCOLHA DO MELHOR ALVO
+  function findTarget(player, enemies, aimAngle, fov) {
+    let bestAngle = null;
+    let bestDiff = fov;
+
+    for (let e of enemies) {
+      if (!e.alive) continue;
+
+      const dy = e.y - AIM_LOCK.headOffset;
+      const angleToEnemy = getAngle(
+        player.x, player.y,
+        e.x, dy
+      );
+
+      const diff = Math.abs(
+        normalizeAngle(angleToEnemy - aimAngle)
+      );
+
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestAngle = angleToEnemy;
+      }
+    }
+
+    return bestAngle;
+  }
+
+  // FUNÇÃO PRINCIPAL
+  function applyAimLock({
+    player,
+    enemies,
+    aimAngle,
+    isFiring,
+    deltaTime,
+    fov
+  }) {
+    if (!AIM_LOCK.enabled) return aimAngle;
+    if (!isFiring) return aimAngle;
+
+    const modeMultiplier = getModeMultiplier();
+    if (modeMultiplier === 0) return aimAngle;
+
+    const targetAngle = findTarget(
+      player,
+      enemies,
+      aimAngle,
+      fov
+    );
+
+    if (targetAngle === null) return aimAngle;
+
+    // força final (ajustada por FPS e modo)
+    const strength =
+      AIM_LOCK.lockStrength *
+      modeMultiplier *
+      Math.min(deltaTime * 60, 1);
+
+    // interpolação suave
+    let newAim = lerpAngle(
+      aimAngle,
+      targetAngle,
+      strength
+    );
+
+    // trava correção máxima por frame
+    const diff = normalizeAngle(newAim - aimAngle);
+    const clamped = clamp(
+      diff,
+      -AIM_LOCK.maxSnapAngle,
+      AIM_LOCK.maxSnapAngle
+    );
+
+    return aimAngle + clamped;
+  }
+
+  // ===============================
+  // EXEMPLO DE USO NO LOOP DO JOGO
+  // ===============================
+  function gameUpdate(deltaTime) {
+    // exemplo de variáveis do jogo
+    let aimAngle = player.aimAngle;
+    const isFiring = player.isShooting;
+
+    // aplica no recoil
+    aimAngle = applyNoRecoil({
+      aimAngle: aimAngle,
+      isFiring: isFiring,
+      deltaTime: deltaTime
+    });
+
+    // FOV pode ser fixo ou dinâmico
+    const fov = getDynamicFov({
+      isFiring: isFiring
+    });
+
+    // aplica aim lock
+    aimAngle = applyAimLock({
+      player: player,
+      enemies: enemies,
+      aimAngle: aimAngle,
+      isFiring: isFiring,
+      deltaTime: deltaTime,
+      fov: fov
+    });
+
+    // atualiza a mira final
+    player.aimAngle = aimAngle;
+  }
+</script>
+
+</body>
+</html>
